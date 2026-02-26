@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iflow-mcp_ziqiao-git-toolgym"
+version = "0.1.0"
+description = "ToolGym: An Open-world Tool-using Environment for LLM Agent Evaluation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.9.4",
+    "sentence-transformers>=3.3.1",
+    "faiss-cpu>=1.9.0",
+    "numpy>=1.24.0",
+    "FlagEmbedding>=1.0.0",
+]
+
+[project.scripts]
+toolgym-mcp = "tool_retrieval_index.server:main"
+
+[project.urls]
+Homepage = "https://github.com/Ziqiao-git/ToolGym"
+Repository = "https://github.com/iflow-mcp/ziqiao-git-toolgym"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tool_retrieval_index", "MCP_INFO_MGR"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/tool_retrieval_index",
+    "/MCP_INFO_MGR",
+]
